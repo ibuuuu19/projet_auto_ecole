@@ -1,0 +1,214 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\{
+    HomeController,
+    DashboardController,
+    UserDashboardController,
+    AdminDashboardController,
+    PrincipalAdminDashboardController,
+    PrincipalAdminController,
+    PythonServiceController,
+    ContratController,
+    VoitureController,
+    ClientController,
+    DevisController,
+    AlerteContratController,
+    ContactController,
+    ProfileController,
+    UserController,
+    ProfileController,
+    PrevisionVoitureController
+};
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+/*
+|--------------------------------------------------------------------------
+| ROUTES PUBLIQUES
+|--------------------------------------------------------------------------
+*/
+Route::get('/', fn () => view('welcome'))->name('home');
+
+Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
+Route::post('/contact', [ContactController::class, 'send'])
+    ->middleware('throttle:5,1')
+    ->name('contact.send');
+
+/*
+|--------------------------------------------------------------------------
+| AUTH
+|--------------------------------------------------------------------------
+
+/*
+|--------------------------------------------------------------------------
+| ROUTES AUTHENTIFIÉES (UTILISATEURS CONNECTÉS)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | REDIRECTION DASHBOARD UNIQUE
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/dashboard', function () {
+        $user = auth()->user();
+
+        if ($user->is_principal_admin) {
+            return redirect()->route('principal.dashboard');
+        }
+
+        if ($user->is_admin) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('user.dashboard');
+    })->name('dashboard');
+
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD USER
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/user/dashboard', [UserDashboardController::class, 'dashboard'])
+        ->name('user.dashboard');
+
+    /*
+    |--------------------------------------------------------------------------
+    | PROFIL
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    /*
+    |--------------------------------------------------------------------------
+    | CONTRATS (PDF PYTHON INCLUS)
+    |--------------------------------------------------------------------------
+    */
+    Route::resource('contrats', ContratController::class);
+    Route::get('/contrats/{contrat}/pdf', [ContratController::class, 'generatePdf'])
+        ->name('contrats.pdf');
+    Route::get('/contrats/{contrat}/download', [ContratController::class, 'download'])
+        ->name('contrats.download');
+
+    /*
+    |--------------------------------------------------------------------------
+    | DEVIS
+    |--------------------------------------------------------------------------
+    */
+    Route::resource('devis', DevisController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | ALERTES CONTRATS
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/alertes', [AlerteContratController::class, 'index'])
+        ->name('alertes.index');
+
+    Route::post('/alertes/check', [AlerteContratController::class, 'checkAndGenerateAlerts'])
+        ->name('alertes.check');
+
+    Route::patch('/alertes/{alerte}/read', [AlerteContratController::class, 'markAsRead'])
+        ->name('alertes.read');
+
+    Route::delete('/alertes/{alerte}', [AlerteContratController::class, 'destroy'])
+        ->name('alertes.destroy');
+
+    /*
+    |--------------------------------------------------------------------------
+    | PYTHON
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/python-test', [PythonServiceController::class, 'run'])
+        ->name('python.test');
+});
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN CLASSIQUE
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'admin'])->group(function () {
+
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'dashboard'])
+        ->name('admin.dashboard');
+
+    Route::resource('voitures', VoitureController::class);
+    Route::resource('clients', ClientController::class);
+    Route::resource('users', UserController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | FILTRES VOITURES
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/voitures/create', [VoitureController::class, 'create'])
+        ->name('voitures.create');
+
+    Route::get('/voitures-disponibles', [VoitureController::class, 'voituresDisponibles'])
+        ->name('voitures.disponibles');
+
+    Route::get('/voitures-louees', [VoitureController::class, 'voituresLouees'])
+        ->name('voitures.louees');
+
+    Route::get('/voitures-maintenance', [VoitureController::class, 'voituresMaintenance'])
+        ->name('voitures.maintenance');
+
+    Route::get('/voitures/{id}/fiche-technique', [VoitureController::class, 'ficheTechnique'])
+        ->name('voitures.fiche');
+
+    /*
+    |--------------------------------------------------------------------------
+    | PRÉVISIONS PYTHON
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/previsions/voitures', [PrevisionVoitureController::class, 'index'])
+        ->name('previsions.voitures');
+});
+
+/*
+|--------------------------------------------------------------------------
+| PRINCIPAL ADMIN
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'principal.admin'])->group(function () {
+
+    Route::get('/principal/dashboard', [PrincipalAdminDashboardController::class, 'dashboard'])
+        ->name('principal.dashboard');
+});
+
+/*
+|--------------------------------------------------------------------------
+| SUPER ADMIN
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'super.admin'])
+    ->prefix('super-admin')
+    ->name('super.admin.')
+    ->group(function () {
+
+        Route::get('/', [PrincipalAdminController::class, 'index'])->name('index');
+        Route::get('/create', [PrincipalAdminController::class, 'create'])->name('create');
+        Route::post('/', [PrincipalAdminController::class, 'store'])->name('store');
+        Route::get('/{admin}/edit', [PrincipalAdminController::class, 'edit'])->name('edit');
+        Route::put('/{admin}', [PrincipalAdminController::class, 'update'])->name('update');
+        Route::delete('/{admin}', [PrincipalAdminController::class, 'destroy'])->name('destroy');
+    });

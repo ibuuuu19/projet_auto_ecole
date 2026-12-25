@@ -1,0 +1,39 @@
+/* ══════════════════════════════════════════════════════
+   resources/css/app.css  — AE-FAGARU
+   Toutes les dépendances servies localement (offline-ready)
+   ══════════════════════════════════════════════════════ */
+
+/* ── FontAwesome local ── */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+/* ── Polices locales ── */
+@import '@fontsource-variable/fraunces';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+
+/* ── Tailwind (si utilisé) ── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════
+   COMMANDE D'INSTALLATION UNIQUE (copier-coller terminal)
+   ══════════════════════════════════════════════════════
+
+   npm install \
+     alpinejs \
+     chart.js \
+     @fortawesome/fontawesome-free \
+     @fontsource-variable/fraunces \
+     @fontsource/dm-sans \
+     @fontsource/dm-mono
+
+   Puis relancer :
+   npm run dev   (développement)
+   npm run build (production)
+
+   ══════════════════════════════════════════════════════ */

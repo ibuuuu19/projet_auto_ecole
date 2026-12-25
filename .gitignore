@@ -1,0 +1,25 @@
+# Environnements virtuels Python
+venv/
+.venv/
+**/venv/
+**/.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / build
+node_modules/
+**/node_modules/
+
+# Laravel cache / logs
+*.log
+.phpunit.result.cache
+
+# Backups / fichiers parasites
+*.backup
+*.production
+~*

@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'title' => 'Saytu alert yu contrats',
+    'refresh' => 'Yeesal',
+    'dashboard' => 'Tableau de bord',
+    'filter_status' => 'Tànn statut bi',
+    'all' => 'Yépp',
+    'pending' => 'Ci xaar',
+    'resolved' => 'Jeex na / Solu na',
+    'contract_id' => 'Contrat',
+    'message' => 'Bataaxal',
+    'date' => 'Bés',
+    'status' => 'Statut',
+    'actions' => 'Jëf yi',
+    'mark_read' => 'Jàng',
+    'delete' => 'Far',
+    'empty' => 'Jërëjëf ! Amul benn alert bu dox fi léegi.',
+    'delete_confirm_title' => 'Dëggal far',
+    'delete_confirm_text' => 'Ndax dëgg nga bëgg a far alert bii ? Jëf jii duñu ko mën a dellusi.',
+    'confirm' => 'Dëggal',
+    'cancel' => 'Neenal',
+    'updated_success' => 'Statut bu alert bi yeesal nañu ko ak ndam.',
+    'deleted_success' => 'Alert bi far nañu ko ak ndam.',
+];
