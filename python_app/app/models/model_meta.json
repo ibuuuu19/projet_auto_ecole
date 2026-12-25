@@ -1,0 +1,16 @@
+{
+  "mae": 3887.983409523711,
+  "r2": 0.9197239720781011,
+  "cv_mae": 1758.4818296181868,
+  "nb_samples": 55,
+  "trained_at": "2026-05-03T14:02:38.700949",
+  "top_features": {
+    "voiture_tarif_journalier": 0.8759,
+    "voiture_km": 0.087,
+    "voiture_age": 0.0237,
+    "client_jours_depuis_dernier": 0.0049,
+    "mois": 0.0025
+  },
+  "target_mean": 100181.81818181818,
+  "target_std": 18205.7082105534
+}

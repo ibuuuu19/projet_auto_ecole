@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'title' => 'Contract Alerts Management',
+    'refresh' => 'Refresh',
+    'dashboard' => 'Dashboard',
+    'filter_status' => 'Filter by status',
+    'all' => 'All',
+    'pending' => 'Pending',
+    'resolved' => 'Resolved',
+    'contract_id' => 'Contract',
+    'message' => 'Message',
+    'date' => 'Date',
+    'status' => 'Status',
+    'actions' => 'Actions',
+    'mark_read' => 'Mark as read',
+    'delete' => 'Delete',
+    'empty' => 'Congratulations! There are no active alerts at the moment.',
+    'delete_confirm_title' => 'Delete confirmation',
+    'delete_confirm_text' => 'Are you sure you want to delete this alert? This action cannot be undone.',
+    'confirm' => 'Confirm',
+    'cancel' => 'Cancel',
+    'updated_success' => 'Alert status updated successfully.',
+    'deleted_success' => 'Alert deleted successfully.',
+];
