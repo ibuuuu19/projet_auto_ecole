@@ -3,7 +3,7 @@ FROM php:8.3-cli
 WORKDIR /var/www/html
 
 RUN apt-get update && apt-get install -y \
-    git unzip libicu-dev libsqlite3-dev libzip-dev \
+    git unzip libicu-dev libsqlite3-dev libpq-dev libzip-dev \
     && docker-php-ext-install intl pdo pdo_sqlite pdo_pgsql zip opcache
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
