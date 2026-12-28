@@ -31,3 +31,4 @@ vendor/
 # Contenus privés
 wajaba-dev-portfolio.html
 backend/public/hot
+python_app/django_app/db.sqlite3
