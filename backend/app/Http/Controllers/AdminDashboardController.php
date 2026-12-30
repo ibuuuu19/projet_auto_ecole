@@ -105,9 +105,11 @@ class AdminDashboardController extends Controller
         }
 
         $driver      = DB::getDriverName();
-        $sqlFormatFin = $driver === 'sqlite'
-            ? "strftime('%Y-%m', date_fin)"
-            : "DATE_FORMAT(date_fin, '%Y-%m')";
+        $sqlFormatFin = match ($driver) {
+            'sqlite' => "strftime('%Y-%m', date_fin)",
+            'pgsql'  => "TO_CHAR(date_fin, 'YYYY-MM')",
+            default  => "DATE_FORMAT(date_fin, '%Y-%m')",
+        };
 
         // Encaissé groupé par mois de fin
         $revenuEncaisseParMois = Contrat::where('created_by', $adminId)

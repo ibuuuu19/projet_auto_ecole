@@ -122,9 +122,11 @@ class PrincipalAdminDashboardController extends Controller
         $endRange   = now()->addMonths(5)->endOfMonth();
 
         $driver = DB::getDriverName();
-        $sqlMonthFin = $driver === 'sqlite'
-            ? "strftime('%Y-%m', date_fin)"
-            : "DATE_FORMAT(date_fin, '%Y-%m')";
+        $sqlMonthFin = match ($driver) {
+            'sqlite' => "strftime('%Y-%m', date_fin)",
+            'pgsql'  => "TO_CHAR(date_fin, 'YYYY-MM')",
+            default  => "DATE_FORMAT(date_fin, '%Y-%m')",
+        };
 
         // Encaissement par mois
         $encaissesParMois = Contrat::termines()

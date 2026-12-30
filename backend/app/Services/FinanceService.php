@@ -227,9 +227,11 @@ class FinanceService
 
         $labelsMois = $months->map(fn($ym) => Carbon::createFromFormat('Y-m', $ym)->translatedFormat('M Y'))->toArray();
 
-        $sqlMonthFin = $driver === 'sqlite'
-            ? "strftime('%Y-%m', date_fin)"
-            : "DATE_FORMAT(date_fin, '%Y-%m')";
+        $sqlMonthFin = match ($driver) {
+            'sqlite' => "strftime('%Y-%m', date_fin)",
+            'pgsql'  => "TO_CHAR(date_fin, 'YYYY-MM')",
+            default  => "DATE_FORMAT(date_fin, '%Y-%m')",
+        };
         $encaisseExpression = $this->encaisseExpression();
 
         $now = now();
