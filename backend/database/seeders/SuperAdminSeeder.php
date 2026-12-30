@@ -10,16 +10,18 @@ class SuperAdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@ae-fagaru.com'],
-            [
+        $user = User::where('is_super_admin', true)->first();
+
+        if (!$user) {
+            User::create([
                 'name' => 'Super Admin',
-                'password' => Hash::make('passer1234'),
+                'email' => env('SUPER_ADMIN_EMAIL', 'admin@ae-fagaru.com'),
+                'password' => Hash::make(env('SUPER_ADMIN_PASSWORD', 'passer1234')),
                 'is_admin' => true,
                 'is_principal_admin' => true,
                 'is_super_admin' => true,
                 'email_verified_at' => now(),
-            ]
-        );
+            ]);
+        }
     }
 }
