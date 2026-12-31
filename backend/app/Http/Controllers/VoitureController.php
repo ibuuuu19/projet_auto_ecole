@@ -85,7 +85,9 @@ class VoitureController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validatedData['image'] = $request->file('image')->store('voitures', 'public');
+            $filename = $request->file('image')->hashName();
+            $request->file('image')->move(public_path('images/voitures'), $filename);
+            $validatedData['image'] = 'images/voitures/' . $filename;
         }
 
         Voiture::create($validatedData);
@@ -131,8 +133,12 @@ class VoitureController extends Controller
 
         // Gestion de l'image
         if ($request->hasFile('image')) {
-            if ($voiture->image) Storage::disk('public')->delete($voiture->image);
-            $validatedData['image'] = $request->file('image')->store('voitures', 'public');
+            if ($voiture->image && file_exists(public_path($voiture->image))) {
+                unlink(public_path($voiture->image));
+            }
+            $filename = $request->file('image')->hashName();
+            $request->file('image')->move(public_path('images/voitures'), $filename);
+            $validatedData['image'] = 'images/voitures/' . $filename;
         }
 
         $voiture->update($validatedData);
@@ -152,8 +158,8 @@ class VoitureController extends Controller
             return back()->with('error', 'Impossible de supprimer une voiture louée.');
         }
 
-        if ($voiture->image) {
-            Storage::disk('public')->delete($voiture->image);
+        if ($voiture->image && file_exists(public_path($voiture->image))) {
+            unlink(public_path($voiture->image));
         }
 
         $voiture->delete();

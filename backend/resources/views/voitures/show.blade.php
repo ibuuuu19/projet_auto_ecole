@@ -465,7 +465,7 @@ html:not(.dark) .vs-btn-o { border-color:rgba(0,0,0,.12); }
         <div class="vs-img-pane">
             @if($voiture->image)
                 <img class="vs-img"
-                     src="{{ asset('storage/' . $voiture->image) }}"
+                     src="{{ asset($voiture->image) }}"
                      alt="{{ $voiture->modele }}"
                      onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1400'">
             @else

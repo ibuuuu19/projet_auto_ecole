@@ -925,7 +925,7 @@ html:not(.dark) .ft-story__text {
                     <div class="ft-visual__media">
                         @if($voiture->image)
                             <img
-                                src="{{ asset('storage/' . $voiture->image) }}"
+                                src="{{ asset($voiture->image) }}"
                                 alt="{{ $voiture->marque }} {{ $voiture->modele }}"
                                 onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200'"
                             >
