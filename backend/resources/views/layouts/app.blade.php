@@ -793,7 +793,7 @@
       <div style="position:relative" x-data="{ o:false }">
         <button class="user-pill" @click="o=!o" @click.outside="o=false">
           <div class="user-av-wrap">
-            <img class="user-av" src="{{ auth()->user()->profile_photo ? asset('storage/'.auth()->user()->profile_photo) : asset('images/default-avatar.png') }}" alt="{{ auth()->user()->name }}">
+            <img class="user-av" src="{{ auth()->user()->profile_photo ? asset(auth()->user()->profile_photo) : asset('images/default-avatar.png') }}" alt="{{ auth()->user()->name }}">
             <span class="user-online"></span>
           </div>
           <span class="user-name">{{ Str::limit(Auth::user()->name, 16) }}</span>
@@ -862,7 +862,7 @@
   <div class="mob-in">
     @auth
     <div class="mob-user">
-      <img src="{{ auth()->user()->profile_photo ? asset('storage/'.auth()->user()->profile_photo) : asset('images/default-avatar.png') }}" alt="">
+      <img src="{{ auth()->user()->profile_photo ? asset(auth()->user()->profile_photo) : asset('images/default-avatar.png') }}" alt=" {{ auth()->user()->name }}" class="mob-user-av">
       <div>
         <div class="mob-user-name">{{ Auth::user()->name }}</div>
         <div class="mob-user-role">

@@ -482,7 +482,7 @@ html:not(.dark) .orb { opacity: .25; }
             <div class="av-wrap">
                 <div class="av-ring"></div>
                 <img id="photoPreview"
-                     src="{{ $user->profile_photo ? asset('storage/'.$user->profile_photo) : asset('images/default-avatar.png') }}"
+                     src="{{ $user->profile_photo ? asset($user->profile_photo) : asset('images/default-avatar.png') }}"
                      class="av-img" alt="{{ $user->name }}">
                 <label class="av-cam" id="av-lbl" title="Changer la photo">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1033,7 +1033,7 @@ html:not(.dark) .orb { opacity: .25; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <img id="av-mi-img"
-             src="{{ $user->profile_photo ? asset('storage/'.$user->profile_photo) : asset('images/default-avatar.png') }}"
+             src="{{ $user->profile_photo ? asset($user->profile_photo) : asset('images/default-avatar.png') }}"
              alt="{{ $user->name }}">
     </div>
 </div>

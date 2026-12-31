@@ -104,13 +104,13 @@ class ProfileController extends Controller
 
     $user = $request->user();
 
-    if ($user->profile_photo && Storage::disk('public')->exists($user->profile_photo)) {
-        Storage::disk('public')->delete($user->profile_photo);
+    if ($user->profile_photo && file_exists(public_path($user->profile_photo))) {
+        unlink(public_path($user->profile_photo));
     }
 
-    $path = $request->file('profile_photo')->store('profile-photos', 'public');
-
-    $user->profile_photo = $path;
+    $filename = $request->file('profile_photo')->hashName();
+    $request->file('profile_photo')->move(public_path('images/profile-photos'), $filename);
+    $user->profile_photo = 'images/profile-photos/' . $filename;
     $user->save();
 
     return back()->with('success', __('photo mise à jour avec succès'));

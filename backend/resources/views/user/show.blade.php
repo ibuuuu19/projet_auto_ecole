@@ -54,7 +54,7 @@
                 <div class="us-avatar-wrap">
                     <div class="us-avatar-ring"></div>
                     @if($user->profile_photo)
-                        <img src="{{ asset('storage/' . $user->profile_photo) }}"
+                        <img src="{{ asset($user->profile_photo) }}"
                              alt="Photo de {{ $user->name }}"
                              class="us-avatar us-avatar--photo">
                     @else

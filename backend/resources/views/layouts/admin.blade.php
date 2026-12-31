@@ -297,7 +297,7 @@
                 <li class="relative" x-data>
                     <button @click="$store.dropdowns.isOpen('user') ? $store.dropdowns.close('user') : $store.dropdowns.open('user')"
                             class="premium-link flex items-center gap-2 px-4 py-2 rounded-xl text-gray-700 dark:text-gray-200 hover:text-indigo-600 dark:hover:text-indigo-400">
-                        <img src="{{ auth()->user()->profile_photo ? asset('storage/' . auth()->user()->profile_photo) : asset('images/default-avatar.png') }}"
+                        <img src="{{ auth()->user()->profile_photo ? asset(auth()->user()->profile_photo) : asset('images/default-avatar.png') }}"
                              class="w-8 h-8 rounded-full object-cover border-2 border-gray-300 dark:border-gray-600">
                         <span>{{ Auth::user()->name }}</span>
                     </button>
