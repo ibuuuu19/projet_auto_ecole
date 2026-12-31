@@ -1477,7 +1477,7 @@ html:not(.dark) .fl-card-year {
                 @forelse($voitures as $voiture)
                     @php
                         $stat2 = $voiture->statutReel();
-                        $imgPath = $voiture->image ? $voiture->image : null;
+                        $imgPath2 = $voiture->image ? $voiture->image : null;
                         $imgExists2 = $imgPath2 && file_exists(public_path($imgPath2));
                         $imgSrc2 = $imgExists2 ? asset($imgPath2)
                             : 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800';
@@ -1608,7 +1608,7 @@ html:not(.dark) .fl-card-year {
             <div class="fl-compact">
                 @forelse($voitures as $voiture)
                     @php
-                        $imgPath = $voiture->image ? $voiture->image : null;
+                        $imgPath3 = $voiture->image ? $voiture->image : null;
                         $imgExists3 = $imgPath3 && file_exists(public_path($imgPath3));
                         $imgSrc3 = $imgExists3 ? asset($imgPath3)
                             : 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=200';
