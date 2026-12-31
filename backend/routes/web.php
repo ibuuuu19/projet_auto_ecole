@@ -281,7 +281,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/ml/predict', [ImportHistoriqueController::class, 'getPredictions'])->name('ml.predict');
         Route::get('/ml/status', [ImportHistoriqueController::class, 'exportStatus'])->name('ml.status');
     });
-   
+    
+   # Check profile photo
+   Route::get('/check-profile-photo', function () {
+    $u = \App\Models\User::where('email', 'contact@fagaru.com')->first();
+    return [
+        'profile_photo' => $u?->profile_photo,
+        'exists_public' => $u && $u->profile_photo ? file_exists(public_path($u->profile_photo)) : false,
+        'auth_profile_photo' => auth()->user()?->profile_photo,
+    ];
+    });
 
     // Favoris
     Route::post('/favoris/{voiture}/toggle', [FavorisController::class, 'toggle'])->name('favoris.toggle');
